@@ -1,0 +1,39 @@
+# ──────────────────────────────────────────────
+# Air Apps · Mobile Event ETL Pipeline
+# Pipeline Configuration
+# ──────────────────────────────────────────────
+# All environment-specific settings live here.
+# Change values in this file without touching etl_pipeline.py.
+
+paths:
+  raw_dir: "../raw_events"       # directory containing daily JSON event exports
+  output_file: "clean_events.csv" # cleaned output written here
+  log_file: "pipeline.log"        # pipeline run log
+
+timestamps:
+  fallback_timezone: "Europe/Lisbon"
+  # Applied to naive timestamps that carry no UTC offset.
+  # Rationale: Air Apps HQ is Lisbon. Pre-v2.0 SDK did not
+  # attach timezone metadata to events — Lisbon is the safest default.
+  output_column: "timestamp_utc"
+
+schema:
+  # Canonical event name mapping.
+  # v2.1.0 renamed two events. All names are normalised to the values below.
+  event_name_map:
+    app_launched: "app_open"
+    feature_engaged: "feature_used"
+
+  # Field name aliases introduced by bad SDK versions.
+  # Key = incorrect field name found in raw data, value = correct column name.
+  field_aliases:
+    userId: "user_id"
+
+data_quality:
+  # Alert thresholds — pipeline logs a WARNING if any metric exceeds these.
+  # Tune these as the dataset matures and baselines become clearer.
+  thresholds:
+    null_user_id_pct: 20.0      # % of events with no user_id
+    duplicate_pct: 8.0          # % of rows that are exact duplicates
+    naive_timestamp_pct: 25.0   # % of timestamps with no timezone info
+    null_timestamp_pct: 2.0     # % of timestamps that could not be parsed

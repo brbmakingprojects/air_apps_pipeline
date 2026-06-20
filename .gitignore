@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Pipeline outputs (generated on run - not source code)
+clean_events.csv
+pipeline.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
